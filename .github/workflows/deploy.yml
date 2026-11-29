@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  SERVICE: inventory-service        # 👈 notification-service in the other repo
-  ROLE_ARN: arn:aws:iam::944870884752:role/inventory-service-github-deploy   # 👈 notification-service-github-deploy
+  SERVICE: notification-service
+  ROLE_ARN: arn:aws:iam::944870884752:role/notification-service-github-deploy # 👈 notification-service-github-deploy
   AWS_REGION: us-east-2
   ECR_REGISTRY: 944870884752.dkr.ecr.us-east-2.amazonaws.com
   INSTANCE_ID: i-0cdc07fe8fd52cf82
