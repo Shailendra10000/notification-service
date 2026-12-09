@@ -56,9 +56,13 @@ class OrderCancelledListenerTest {
     }
 
     @Test
-    void anUnusableMessageIsSkippedWithoutThrowing() {
-        listener.onOrderCancelled("not json");
-        listener.onOrderCancelled(EVENT.replace("\"eventVersion\":1", "\"eventVersion\":2"));
+    void anUnusableMessageIsRejectedAsNonRetryableSoItGoesToTheDlt() {
+        assertThatThrownBy(() -> listener.onOrderCancelled("not json"))
+                .isInstanceOf(UnusableOrderCancelledException.class);
+        assertThatThrownBy(() -> listener.onOrderCancelled(EVENT.replace("\"eventVersion\":1", "\"eventVersion\":2")))
+                .isInstanceOf(UnusableOrderCancelledException.class)
+                .hasMessageContaining("unsupported eventVersion 2")
+                .message().doesNotContain("alice");
 
         verify(notifier, never()).notify(any());
     }
